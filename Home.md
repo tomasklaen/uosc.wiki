@@ -17,7 +17,7 @@ end)
 
 ## Menu API
 
-On how to use uosc to render your menus, read the dedicated [Menu API wiki page]()
+On how to use uosc to render your menus, read the dedicated [Menu API wiki page](https://github.com/tomasklaen/uosc/wiki/Menu-API).
 
 ## Message handlers
 
