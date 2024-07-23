@@ -93,7 +93,6 @@ When `keep_open` is `true`, activating the item will not close the menu. This pr
 | --- | --- | --- |
 | `activate` | always | Any `enter` or primary click with any modifier combination is turned into `activate` event. You need to send `close-menu` message to close the menu. |
 | `move` | `on_move='callback'` | Condition informs us that you're handling this event, so we can adjust selected item index. (<kbd>ctrl</kbd>+<kbd>up</kbd>/<kbd>down</kbd>/<kbd>pgup</kbd>/<kbd>pgdwn</kbd>/<kbd>home</kbd>/<kbd>end</kbd>) |
-| `remove` | always | Request for item to be removed from list. (<kbd>ctrl</kbd>+<kbd>del</kbd>) |
 | `search` | `on_search='callback'` | Condition informs us that you're handling this event, so we redirect our search handling to callback. (<kbd>ctrl</kbd>+<kbd>enter</kbd>) |
 | `key` | always | Only keys that don't already have a function are sent. You'll get `enter` (and its modifier combinations) only if no item is selected and user presses enter key, otherwise it turns into `activate` event.<br>Due to environment limitations, we don't listen to every shortcut possible. You can see which ones are bound by reading the `Menu:enable_key_bindings()` function source code in [`src/uosc/elements/Menu.lua`](https://github.com/tomasklaen/uosc/blob/main/src/uosc/elements/Menu.lua). |
 | `paste` | `on_paste='callback'` | Condition informs us that you're handling this event, so we don't start search on paste, but redirect it to callback. (<kbd>ctrl</kbd>+<kbd>v</kbd>) |
@@ -113,7 +112,6 @@ EventActivate {
   menu_id: string;
 }
 EventMove {type: 'move'; from_index: number; to_index: number; menu_id: string;}
-EventRemove {type: 'remove'; index: number; value: any; menu_id: string;}
 EventSearch {type: 'search'; query: string; menu_id: string;}
 EventKey {
   type: 'key';
