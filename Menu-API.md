@@ -153,7 +153,7 @@ local menu = {
   title = 'Custom menu',
   callback = {mp.get_script_name(), 'menu-event'},
   actions = {
-    {name = 'thumbs_up', icon = 'thumbs_up', title = 'Tooltip text'},
+    {name = 'thumb_up', icon = 'thumb_up', tooltip = 'Tooltip text'},
   },
   items = {
     {title = 'Foo', hint = 'foo', value = 'foo'},
@@ -168,8 +168,8 @@ mp.commandv('script-message-to', 'uosc', 'open-menu', utils.format_json(menu))
 mp.register_script_message('menu-event', function(json)
   local event = utils.parse_json(json)
   if event.type == 'activate' then
-    print(data.value) -- 'foo' | 'bar'
-    print(data.action) -- nil | 'thumbs_up'
+    print(event.value) -- 'foo' | 'bar'
+    print(event.action) -- nil | 'thumb_up'
   end
 end)
 ```
