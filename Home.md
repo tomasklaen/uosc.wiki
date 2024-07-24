@@ -23,6 +23,36 @@ On how to use uosc to render your menus, read the dedicated [Menu API wiki page]
 
 Messages uosc is listening for.
 
+### `set-button <name> <data_json>`
+
+You can use this message to add or update custom buttons whose state, look, and click action is defined by `data_json`.
+
+Users can then add this button into their controls bar with `button:<name>` syntax.
+
+Example:
+
+```lua
+mp.commandv('script-message-to', 'uosc', 'set-button', 'button-name', utils.format_json({
+  icon = 'icon_name',
+  active = true,
+  badge = '0',
+  tooltip = 'Button tooltip',
+  command = 'command to send on click',
+}))
+```
+
+Button data interface (pseudo types):
+
+```c
+{
+  icon: string;
+  active?: boolean;
+  badge?: string;
+  command?: string | string[];
+  tooltip?: string;
+}
+```
+
 ### `set <prop> <value>`
 
 Tell **uosc** to set an external property to this value. Currently, this is only used to set/display control button active state and badges:
