@@ -57,7 +57,7 @@ Command {
 Action {
   name: string;
   icon: string;
-  tooltip?: string;
+  label?: string;
 }
 ```
 
@@ -153,7 +153,7 @@ local menu = {
   title = 'Custom menu',
   callback = {mp.get_script_name(), 'menu-event'},
   actions = {
-    {name = 'thumb_up', icon = 'thumb_up', tooltip = 'Tooltip text'},
+    {name = 'thumb_up', icon = 'thumb_up', label = 'Thumbs up'},
   },
   items = {
     {title = 'Foo', hint = 'foo', value = 'foo'},
