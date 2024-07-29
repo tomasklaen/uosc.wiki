@@ -253,6 +253,15 @@ mp.register_script_message('submit', function(prop, value)
 end)
 ```
 
+### `select-menu-item <menu_type> <item_index> [submenu_id]`
+
+Selects an item in menu and immediately scrolls to it. Ignored if user is currently navigating with a pointer and not a keyboard.
+
+- `<menu_type>` **required** - Your menu type. Ensures you won't be messing with other menus.
+- `<item_index>` **required** - Index of an item to select.
+- `[submenu_id]` **optional** - ID of (sub)menu in nested menus. When empty selects item in currently active (sub)menu.
+
+
 ### `close-menu [type]`
 
 Closes the menu. If the optional parameter `type` is provided, then the menu only
