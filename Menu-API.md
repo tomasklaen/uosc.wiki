@@ -85,49 +85,9 @@ There is also a special icon name `spinner` which will display a rotating spinne
 
 When `keep_open` is `true`, activating the item will not close the menu. This property can be defined on both menus and items, and is inherited from parent to child if child doesn't overwrite it.
 
-`actions` adds buttons to items in the menu. It can be on each item if each needs different buttons, or just on a menu to add same buttons to all items. If user presses the button instead of the item, its name will be available on callback's `event.action` property, otherwise it's `nil`. You can only get this data by using the `callback` interface documented below.
+`actions` adds buttons to items in the menu. It can be on each item if each needs different buttons, or just on a menu to add same buttons to all items. The information about what action was pressed is only available via [Callback mode](#callback-mode) documented below. If user presses the button instead of the item, its name will be available on callback's `event.action` property, otherwise it's `nil`.
 
-`callback` enables gradual takeover of the menu lifecycle. Most event will be sent to be handled by your callback, and the rest (`close`, `search`, `move`) can be configured to do so as well (documented below). Value are params to be used in `script-message-to` command before event data to reach your message handler (`mp.commandv('script-message-to', callback[1], ...callback[n], event_data)`). Assuming `callback` handler is defined, here is a table of what events it receives and under what conditions:
-
-| Event | Condition | Note |
-| --- | --- | --- |
-| `activate` | always | Any `enter` or primary click with any modifier combination is turned into `activate` event. You need to send `close-menu` message to close the menu. |
-| `move` | `on_move='callback'` | Condition informs us that you're handling this event, so we can adjust selected item index. (<kbd>ctrl</kbd>+<kbd>up</kbd>/<kbd>down</kbd>/<kbd>pgup</kbd>/<kbd>pgdwn</kbd>/<kbd>home</kbd>/<kbd>end</kbd>) |
-| `search` | `on_search='callback'` | Condition informs us that you're handling this event, so we redirect our search handling to callback. (<kbd>ctrl</kbd>+<kbd>enter</kbd>) |
-| `key` | always | Only keys that don't already have a function are sent. You'll get `enter` (and its modifier combinations) only if no item is selected and user presses enter key, otherwise it turns into `activate` event.<br>Due to environment limitations, we don't listen to every shortcut possible. You can see which ones are bound by reading the `Menu:enable_key_bindings()` function source code in [`src/uosc/elements/Menu.lua`](https://github.com/tomasklaen/uosc/blob/main/src/uosc/elements/Menu.lua). |
-| `paste` | `on_paste='callback'` | Condition informs us that you're handling this event, so we don't start search on paste, but redirect it to callback. (<kbd>ctrl</kbd>+<kbd>v</kbd>) |
-| `back` | always | Fired when user tries to navigate back in submenu structure when there's no parent menu. (<kbd>backspace</kbd>) |
-| `close` | `on_close='callback'` | When handled by callback, menu won't close on its own, you have to do it manually by sending `close-menu` message. (<kbd>esc</kbd>, or primary mouse button on background) |
-
-`event_data` is a json encoded string with one of these interfaces (pseudo types):
-
-```c
-EventActivate {
-  type: 'activate';
-  index: number;
-  value: any;
-  action?: string;
-  keep_open?: boolean; // Inherited from item or its menu prop.
-  modifiers: string;
-  menu_id: string;
-}
-EventMove {type: 'move'; from_index: number; to_index: number; menu_id: string;}
-EventSearch {type: 'search'; query: string; menu_id: string;}
-EventKey {
-  type: 'key';
-  id: string;   // e.g.: `alt+ctrl+enter` always lowercase, modifiers in alphabetical order, key last
-  key: string;  // e.g.: `enter`. Note: mouse primary is normalized to `enter`.
-  modifiers: string; // e.g.: `alt+ctrl` lowercase & in alphabetical order
-  alt: boolean;
-  ctrl: boolean;
-  shift: boolean;
-  menu_id: string;
-  selected_item?: {index: number; value: any; action?: string;}
-}
-EventPaste {type: 'paste'; value: string; menu_id: string; selected_item?: {index: number; value: any; action?: string;}}
-EventBack {type: 'back';}
-EventClose {type: 'close';}
-```
+`callback` enables a more advanced API interfacing. See [Callback mode](#callback-mode) below for more.
 
 Example:
 
@@ -142,36 +102,6 @@ local menu = {
   }
 }
 mp.commandv('script-message-to', 'uosc', 'open-menu', utils.format_json(menu))
-```
-
-Callback and item actions example:
-
-```lua
-local utils = require('mp.utils')
-local menu = {
-  type = 'menu_type',
-  title = 'Custom menu',
-  callback = {mp.get_script_name(), 'menu-event'},
-  actions = {
-    {name = 'thumb_up', icon = 'thumb_up', label = 'Thumbs up'},
-  },
-  items = {
-    {title = 'Foo', hint = 'foo', value = 'foo'},
-    {title = 'Bar', hint = 'bar', value = 'bar', active = true},
-  }
-}
-
--- Open menu
-mp.commandv('script-message-to', 'uosc', 'open-menu', utils.format_json(menu))
-
--- Handle events
-mp.register_script_message('menu-event', function(json)
-  local event = utils.parse_json(json)
-  if event.type == 'activate' then
-    print(event.value) -- 'foo' | 'bar'
-    print(event.action) -- nil | 'thumb_up'
-  end
-end)
 ```
 
 ### `update-menu <menu_json>`
@@ -266,3 +196,89 @@ Selects an item in menu and immediately scrolls to it. Ignored if user is curren
 
 Closes the menu. If the optional parameter `type` is provided, then the menu only
 closes if it matches `Menu.type` of the currently open menu.
+
+---
+
+## Callback mode
+
+Provides more control over menu lifecycle via sending detailed events to callback, and allowing it to decide what happens afterwards. It's also the only way to access what action button was pressed when activating an item.
+
+Value are params to be used in `script-message-to` command before event data to reach your message handler:
+
+```lua
+-- Assuming `callback = {'foo', 'bar'}`, each event will be triggered with:
+mp.commandv('script-message-to', 'foo', 'bar', event_data)
+```
+
+Not all events are redirected to callback automatically, some need to be specifically configured to do so by setting their `on_{event}` config to `'callback'`. Here's a table:
+
+| Event | Condition | Note |
+| --- | --- | --- |
+| `activate` | always | Any `enter` or primary click with any modifier combination is turned into `activate` event.<br>You need to send `close-menu` message to close the menu. |
+| `move` | `on_move='callback'` | Condition informs us that you're handling this event, so we can adjust selected item index. (<kbd>ctrl</kbd>+<kbd>up</kbd>/<kbd>down</kbd>/<kbd>pgup</kbd>/<kbd>pgdwn</kbd>/<kbd>home</kbd>/<kbd>end</kbd>) |
+| `search` | `on_search='callback'` | Condition informs us that you're handling this event, so we redirect search handling to callback. (<kbd>ctrl</kbd>+<kbd>enter</kbd>) |
+| `key` | always | Only keys that don't already have a function are sent. You'll get `enter` (and its modifier combinations) only if no item is selected and user presses enter key, otherwise it turns into `activate` event.<br>Due to environment limitations, we don't listen to every shortcut possible. You can see which ones are bound by reading the `Menu:enable_key_bindings()` function source code in [`src/uosc/elements/Menu.lua`](https://github.com/tomasklaen/uosc/blob/main/src/uosc/elements/Menu.lua). |
+| `paste` | `on_paste='callback'` | Condition informs us that you're handling this event, so we don't start search on paste, but redirect it to callback. (<kbd>ctrl</kbd>+<kbd>v</kbd>) |
+| `back` | always | Fired when user tries to navigate back in submenu structure when there's no parent menu. (<kbd>backspace</kbd>) |
+| `close` | `on_close='callback'` | When handled by callback and user tries to close the menu, it'll instead send a `close` event, and you have to close by sending `close-menu` message. (<kbd>esc</kbd>, or primary mouse button on background) |
+
+`event_data` is a json encoded string with one of these interfaces (pseudo types):
+
+```c
+EventActivate {
+  type: 'activate';
+  index: number;
+  value: any;
+  action?: string;
+  keep_open?: boolean; // Inherited from item or its menu prop.
+  modifiers: string; // e.g.: `alt+ctrl` always lowercase & in alphabetical order.
+  menu_id: string;
+}
+EventMove {type: 'move'; from_index: number; to_index: number; menu_id: string;}
+EventSearch {type: 'search'; query: string; menu_id: string;}
+EventKey {
+  type: 'key';
+  id: string; // e.g.: `alt+ctrl+enter` always lowercase, modifiers in alphabetical order, key last.
+  key: string; // e.g.: `enter`. Note: mouse primary is normalized to `enter`.
+  modifiers: string; // e.g.: `alt+ctrl` always lowercase & in alphabetical order.
+  alt: boolean;
+  ctrl: boolean;
+  shift: boolean;
+  menu_id: string;
+  selected_item?: {index: number; value: any; action?: string;}
+}
+EventPaste {type: 'paste'; value: string; menu_id: string; selected_item?: {index: number; value: any; action?: string;}}
+EventBack {type: 'back';}
+EventClose {type: 'close';}
+```
+
+Example:
+
+```lua
+local utils = require('mp.utils')
+local menu = {
+  type = 'menu_type',
+  title = 'Custom menu',
+  callback = {mp.get_script_name(), 'menu-event'},
+  actions = {
+    {name = 'thumb_up', icon = 'thumb_up', label = 'Thumbs up'},
+  },
+  items = {
+    {title = 'Foo', hint = 'foo', value = 'foo'},
+    {title = 'Bar', hint = 'bar', value = 'bar', active = true},
+  }
+}
+
+-- Open menu
+mp.commandv('script-message-to', 'uosc', 'open-menu', utils.format_json(menu))
+
+-- Handle events
+mp.register_script_message('menu-event', function(json)
+  local event = utils.parse_json(json)
+  if event.type == 'activate' then
+    print(event.value) -- 'foo' | 'bar'
+    print(event.action) -- nil | 'thumb_up'
+    mp.commandv('script-message-to', 'uosc', 'close-menu', 'menu_type')
+  end
+end)
+```
