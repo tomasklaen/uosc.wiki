@@ -15,7 +15,7 @@ mp.register_script_message('uosc-version', function(version)
 end)
 ```
 
-## Menu API
+## [Menu API](https://github.com/tomasklaen/uosc/wiki/Menu-API)
 
 On how to use uosc to render your menus, read the dedicated [Menu API wiki page](https://github.com/tomasklaen/uosc/wiki/Menu-API).
 
@@ -37,7 +37,7 @@ mp.commandv('script-message-to', 'uosc', 'set-button', 'button-name', utils.form
   active = true,
   badge = '0',
   tooltip = 'Button tooltip',
-  command = 'command to send on click',
+  command = 'command to execute on click',
 }))
 ```
 
@@ -55,7 +55,7 @@ Button data interface (pseudo types):
 
 ### `set <prop> <value>`
 
-Tell **uosc** to set an external property to this value. Currently, this is only used to set/display control button active state and badges:
+Tell **uosc** to set an external property to this value. Currently, this is only used to set/display control button active state and badges, for which the `set-button` above is probably a simpler interface to use.
 
 In your script, set the value of `foo` to `1`.
 
