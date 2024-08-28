@@ -203,7 +203,7 @@ closes if it matches `Menu.type` of the currently open menu.
 
 Provides more control over menu lifecycle via sending detailed events to callback, and allowing it to decide what happens afterwards. It's also the only way to access what action button was pressed when activating an item.
 
-Value are params to be used in `script-message-to` command before event data to reach your message handler:
+`Menu.callback` property value are params to be used in `script-message-to` command before event data to reach your message handler:
 
 ```lua
 -- Assuming `callback = {'foo', 'bar'}`, each event will be triggered with:
