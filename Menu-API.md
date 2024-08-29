@@ -250,7 +250,12 @@ EventKey {
   menu_id: string;
   selected_item?: {index: number; value: any; action?: string;}
 }
-EventPaste {type: 'paste'; value: string; menu_id: string; selected_item?: {index: number; value: any; action?: string;}}
+EventPaste {
+  type: 'paste';
+  value: string;
+  menu_id: string;
+  selected_item?: {index: number; value: any; action?: string;}
+}
 EventBack {type: 'back';}
 EventClose {type: 'close';}
 ```
