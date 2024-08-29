@@ -231,7 +231,10 @@ EventActivate {
   value: any;
   action?: string;
   keep_open?: boolean; // Inherited from item or its menu prop.
-  modifiers: string; // e.g.: `alt+ctrl` always lowercase & in alphabetical order.
+  modifiers: string; // Combined modifiers ID string, e.g.: `alt+ctrl` - lowercase & in alphabetical order.
+  alt: boolean;
+  ctrl: boolean;
+  shift: boolean;
   menu_id: string;
 }
 EventMove {type: 'move'; from_index: number; to_index: number; menu_id: string;}
