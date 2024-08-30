@@ -10,6 +10,7 @@ MenuBase {
   items: Item[];
   selected_index?: integer;
   keep_open?: boolean;
+  footnote?: string; // Short message below the menu.
   id?: string; // Default IDs look like `{root} > Submenu title`. You can overwrite it with this.
   on_search?: 'callback' | string | string[]; // If command, query & menu_id added as last params.
   on_paste?: 'callback' | string | string[]; // If command, value & menu_id added as last params.
