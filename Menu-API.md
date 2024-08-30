@@ -232,7 +232,7 @@ EventActivate {
   value: any;
   action?: string;
   keep_open?: boolean; // Inherited from item or its menu prop.
-  modifiers: string; // Combined modifiers ID string, e.g.: `alt+ctrl` - lowercase & in alphabetical order.
+  modifiers?: string; // Combined modifiers ID string, e.g.: `alt+ctrl` - lowercase & in alphabetical order.
   alt: boolean;
   ctrl: boolean;
   shift: boolean;
@@ -244,7 +244,7 @@ EventKey {
   type: 'key';
   id: string; // e.g.: `alt+ctrl+enter` always lowercase, modifiers in alphabetical order, key last.
   key: string; // e.g.: `enter`. Note: mouse primary is normalized to `enter`.
-  modifiers: string; // e.g.: `alt+ctrl` always lowercase & in alphabetical order.
+  modifiers?: string; // e.g.: `alt+ctrl` always lowercase & in alphabetical order.
   alt: boolean;
   ctrl: boolean;
   shift: boolean;
