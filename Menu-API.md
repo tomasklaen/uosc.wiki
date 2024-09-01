@@ -7,7 +7,7 @@ Menu data structure (pseudo types):
 ```c
 MenuBase {
   title?: string;
-  items: Item[];
+  items: Child[];
   selected_index?: integer;
   keep_open?: boolean;
   footnote?: string; // Short message below the menu.
@@ -19,7 +19,7 @@ MenuBase {
   search_debounce?: 'submit' | number; // default: 0
   search_suggestion?: string;
   search_submenus?: boolean;
-  actions?: Action[];
+  item_actions?: Action[];
 }
 
 Menu extends MenuBase {
@@ -37,9 +37,9 @@ Submenu extends MenuBase {
   separator?: boolean;
 }
 
-Item = Command | Submenu;
+Child = Item | Submenu;
 
-Command {
+Item {
   title?: string;
   hint?: string;
   icon?: string;
@@ -64,7 +64,7 @@ Action {
 
 It's not necessary to define `selected_index` as it'll default to the first `active` item, or 1st item in the list.
 
-When `Command.value` is a string, it'll be passed to `mp.command(value)`. If it's a table (array) of strings, it'll be used as `mp.commandv(table.unpack(value))`. The same goes for `Menu.on_close` and `on_search`. `on_search` additionally appends the current search string as the last parameter.
+When `Item.value` is a string, it'll be passed to `mp.command(value)`. If it's a table (array) of strings, it'll be used as `mp.commandv(table.unpack(value))`. The same goes for `Menu.on_close` and `on_search`. `on_search` additionally appends the current search string as the last parameter.
 
 `Menu.type` is used to refer to this menu in `update-menu` and `close-menu`.
 While the menu is open this value will be available in `user-data/uosc/menu/type` and the `shared-script-properties` entry `uosc-menu-type`. If no type was provided, those will be set to `'undefined'`.
@@ -86,7 +86,7 @@ There is also a special icon name `spinner` which will display a rotating spinne
 
 When `keep_open` is `true`, activating the item will not close the menu. This property can be defined on both menus and items, and is inherited from parent to child if child doesn't overwrite it.
 
-`actions` adds buttons to items in the menu. It can be on each item if each needs different buttons, or just on a menu to add same buttons to all items. The information about what action was pressed is only available via [Callback mode](#callback-mode) documented below. If user presses the button instead of the item, its name will be available on callback's `event.action` property, otherwise it's `nil`.
+`MenuBase.item_actions` & `Item.actions` adds buttons to items in the menu. You can use `Item.actions` to add different buttons to each individual item, or `MenuBase.item_actions` to add same actions to all items of that menu. The information about what action was pressed is only available via [Callback mode](#callback-mode) documented below. If user presses the button instead of the item, its name will be available on callback's `event.action` property, otherwise it's `nil`.
 
 `callback` enables a more advanced API interfacing. See [Callback mode](#callback-mode) below for more.
 
@@ -111,7 +111,7 @@ Updates currently opened menu with the same `type`.
 
 The difference between this and `open-menu` is that if the same type menu is already open, `open-menu` will reset the menu as if it was newly opened, while `update-menu` will update it's data.
 
-`update-menu`, along with `{menu/item}.keep_open` property and `item.command` that sends a message back can be used to create a self updating menu with some limited UI. Example:
+`update-menu`, along with `{menu/item}.keep_open` property and item command that sends a message back can be used to create a self updating menu with some limited UI. Example:
 
 ```lua
 local utils = require('mp.utils')
