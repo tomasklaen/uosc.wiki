@@ -20,6 +20,7 @@ MenuBase {
   search_suggestion?: string;
   search_submenus?: boolean;
   item_actions?: Action[];
+  item_actions_place?: 'inside'|'outside'; // Preferred buttons place. Default: 'inside'
 }
 
 Menu extends MenuBase {
@@ -53,6 +54,7 @@ Item {
   separator?: boolean;
   keep_open?: boolean;
   actions?: Action[];
+  actions_place?: 'inside'|'outside'; // Preferred buttons place. Default: 'inside'
 }
 
 Action {
@@ -87,6 +89,8 @@ There is also a special icon name `spinner` which will display a rotating spinne
 When `keep_open` is `true`, activating the item will not close the menu. This property can be defined on both menus and items, and is inherited from parent to child if child doesn't overwrite it.
 
 `MenuBase.item_actions` & `Item.actions` adds buttons to items in the menu. You can use `Item.actions` to add different buttons to each individual item, or `MenuBase.item_actions` to add same actions to all items of that menu. The information about what action was pressed is only available via [Callback mode](#callback-mode) documented below. If user presses the button instead of the item, its name will be available on callback's `event.action` property, otherwise it's `nil`.
+
+`MenuBase.item_actions_place` & `Item.actions_place` control whether the preferred place for action buttons is `inside` or `outside` the menu. Default is `inside`. You should use `outside` when your menu has hints/icons that have a high informational value and shouldn't be covered by buttons unless necessary. Note that uosc will still place buttons inside the menu if there's not enough space for them outside.
 
 `callback` enables a more advanced API interfacing. See [Callback mode](#callback-mode) below for more.
 
