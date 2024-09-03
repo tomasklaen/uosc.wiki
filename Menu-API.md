@@ -240,6 +240,7 @@ EventActivate {
   alt: boolean;
   ctrl: boolean;
   shift: boolean;
+  is_pointer: boolean; // Whether the event was triggered by a pointer click/tap.
   menu_id: string;
 }
 EventMove {type: 'move'; from_index: number; to_index: number; menu_id: string;}
