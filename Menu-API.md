@@ -66,7 +66,9 @@ Action {
 
 It's not necessary to define `selected_index` as it'll default to the first `active` item, or 1st item in the list.
 
-When `Item.value` is a string, it'll be passed to `mp.command(value)`. If it's a table (array) of strings, it'll be used as `mp.commandv(table.unpack(value))`. The same goes for `Menu.on_close` and `on_search`. `on_search` additionally appends the current search string as the last parameter.
+When `Item.value` is a string, it'll be passed to `mp.command(value)`. If it's a table (array) of strings, it'll be used as `mp.commandv(table.unpack(value))`. The same goes for `on_close` and `on_search`. `on_search` additionally appends the current search string as the last parameter.
+
+`on_close` is only sent if uosc/user is closing the menu. It is NOT send after you called `close-menu`, as that might lead to circular loops.
 
 `Menu.type` is used to refer to this menu in `update-menu` and `close-menu`.
 While the menu is open this value will be available in `user-data/uosc/menu/type` and the `shared-script-properties` entry `uosc-menu-type`. If no type was provided, those will be set to `'undefined'`.
