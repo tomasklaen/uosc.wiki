@@ -68,7 +68,7 @@ It's not necessary to define `selected_index` as it'll default to the first `act
 
 When `Item.value` is a string, it'll be passed to `mp.command(value)`. If it's a table (array) of strings, it'll be used as `mp.commandv(table.unpack(value))`. The same goes for `on_close` and `on_search`. `on_search` additionally appends the current search string as the last parameter.
 
-`on_close` is only sent if uosc/user is closing the menu. It is NOT send after you called `close-menu`, as that might lead to circular loops.
+`on_close` called after menu was closed.
 
 `Menu.type` is used to refer to this menu in `update-menu` and `close-menu`.
 While the menu is open this value will be available in `user-data/uosc/menu/type` and the `shared-script-properties` entry `uosc-menu-type`. If no type was provided, those will be set to `'undefined'`.
@@ -227,7 +227,7 @@ Not all events are redirected to callback automatically, some need to be specifi
 | `key` | always | Only keys that don't already have a function are sent. You'll get `enter` (and its modifier combinations) only if no item is selected and user presses enter key, otherwise it turns into `activate` event.<br>Due to environment limitations, we don't listen to every shortcut possible. You can see which ones are bound by reading the `Menu:enable_key_bindings()` function source code in [`src/uosc/elements/Menu.lua`](https://github.com/tomasklaen/uosc/blob/main/src/uosc/elements/Menu.lua). |
 | `paste` | `on_paste='callback'` | Condition informs us that you're handling this event, so we don't start search on paste, but redirect it to callback. (<kbd>ctrl</kbd>+<kbd>v</kbd>) |
 | `back` | always | Fired when user tries to navigate back in submenu structure when there's no parent menu. (<kbd>backspace</kbd>) |
-| `close` | `on_close='callback'` | When handled by callback and user tries to close the menu, it'll instead send a `close` event, and you have to close by sending `close-menu` message. (<kbd>esc</kbd>, or primary mouse button on background) |
+| `close` | always | Sent after menu was closed. Triggered right after `on_close`. |
 
 `event_data` is a json encoded string with one of these interfaces (pseudo types):
 
