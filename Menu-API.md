@@ -61,6 +61,7 @@ Action {
   name: string;
   icon: string;
   label?: string;
+  filter_hidden?: boolean; // Hide action when the item it's attached to is a result of a search/filter
 }
 ```
 
