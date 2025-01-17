@@ -91,7 +91,7 @@ controls=command:icon_name:command_name#foo@script_name?My foo button
 
 ### `overwrite-binding <name> <command>`
 
-Allows a overwriting handling of uosc built in bindings. Useful for 3rd party scripts that specialize in a specific domain to replace built in menus or behaviors provided by existing bindings.
+Allows overwriting handling of uosc's built in bindings. Useful for 3rd party scripts that specialize in a specific domain to replace built in menus or behaviors provided by existing bindings.
 
 Example that reroutes uosc's basic stream quality menu to [christoph-heinrich/mpv-quality-menu](https://github.com/christoph-heinrich/mpv-quality-menu):
 
