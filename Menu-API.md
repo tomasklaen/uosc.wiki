@@ -205,6 +205,20 @@ Selects an item in menu and immediately scrolls to it. Ignored if user is curren
 Closes the menu. If the optional parameter `type` is provided, then the menu only
 closes if it matches `Menu.type` of the currently open menu.
 
+
+### `menu-action <name> [args]`
+
+Allows calling some of the menu methods directly. Currently exposed ones are:
+
+- `search-cancel [menu_id]` - cancel search of a currently active or a specific submenu with `menu_id` (if `palette` search mode is active, it'll only clear the query)
+- `search-query-update <query> [menu_id]` - update search query of a currently active or a specific submenu with `menu_id`
+
+Example:
+
+```lua
+mp.commandv('script-message-to', 'uosc', 'menu-action', 'search-cancel')
+```
+
 ---
 
 ## Callback mode
