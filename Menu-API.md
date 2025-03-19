@@ -25,6 +25,7 @@ MenuBase {
 
 Menu extends MenuBase {
   type?: string;
+  search_submit?: boolean;
   on_close?: 'callback' | string | string[];
   callback?: string[];
 }
