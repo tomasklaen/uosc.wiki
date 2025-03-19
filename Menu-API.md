@@ -84,7 +84,10 @@ While the menu is open this value will be available in `user-data/uosc/menu/type
 `search_submenus` makes uosc's internal search handler (when no `on_search` callback is defined) look into submenus as well, effectively flattening the menu for the duration of the search. This property is inherited by all submenus.
 
 `search_suggestion` fills menu search with initial query string. Useful for example when you want to implement something like subtitle downloader, you'd set it to current file name.
-`item.icon` property accepts icon names. You can pick one from here: [Google Material Icons](https://fonts.google.com/icons?icon.platform=web&icon.set=Material+Icons&icon.style=Rounded)\
+
+`search_submit` if `palette` search style along with `submit` search debounce are used, setting this to `true` will make menu execute initial search query (set by `search_suggestion`) immediately after it has been opened without user having to press enter.
+
+`Item.icon` property accepts icon names. You can pick one from here: [Google Material Icons](https://fonts.google.com/icons?icon.platform=web&icon.set=Material+Icons&icon.style=Rounded)\
 There is also a special icon name `spinner` which will display a rotating spinner. Along with a no-op command on an item and `keep_open=true`, this can be used to display placeholder menus/items that are still loading.
 
 `on_paste` is triggered when user pastes a string while menu is opened. Works the same as `on_search`.
