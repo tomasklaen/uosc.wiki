@@ -28,6 +28,7 @@ Menu extends MenuBase {
   search_submit?: boolean;
   on_close?: 'callback' | string | string[];
   callback?: string[];
+  bind_keys?: string[];
 }
 
 Submenu extends MenuBase {
@@ -87,6 +88,8 @@ While the menu is open this value will be available in `user-data/uosc/menu/type
 `search_suggestion` fills menu search with initial query string. Useful for example when you want to implement something like subtitle downloader, you'd set it to current file name.
 
 `search_submit` if `palette` search style along with `submit` search debounce are used, setting this to `true` will make menu execute initial search query (set by `search_suggestion`) immediately after it has been opened without user having to press enter.
+
+`bind_keys` tells uosc to bind key listeners for kybinds that it's not already listening for. Example: `bind_keys: {'f1', 'alt+shift+f2'}`
 
 `Item.icon` property accepts icon names. You can pick one from here: [Google Material Icons](https://fonts.google.com/icons?icon.platform=web&icon.set=Material+Icons&icon.style=Rounded)\
 There is also a special icon name `spinner` which will display a rotating spinner. Along with a no-op command on an item and `keep_open=true`, this can be used to display placeholder menus/items that are still loading.
