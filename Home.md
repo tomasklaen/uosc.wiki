@@ -50,6 +50,7 @@ Button data interface (pseudo types):
   badge?: string;
   command?: string | string[];
   tooltip?: string;
+  hide?: boolean; // hide the button from controls when `true`
 }
 ```
 
