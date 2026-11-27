@@ -111,3 +111,9 @@ mp.commandv('script-message-to', 'uosc', 'disable-elements', mp.get_script_name(
 ```
 
 Using `'user'` as `script_id` will overwrite user's `disable_elements` config. Elements will be enabled only when neither user, nor any script requested them to be disabled.
+
+### `open-file-menu <directory> [active_file]`
+
+_Added:_ `5.14.0`
+
+Same as `open-file` command, but allows setting initial directory (required) and active file (optional) parameters.
